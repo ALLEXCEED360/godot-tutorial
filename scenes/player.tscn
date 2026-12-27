@@ -299,10 +299,8 @@ radius = 6.0
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1899576742]
 position = Vector2(0, -12)
 sprite_frames = SubResource("SpriteFrames_u8vuu")
-animation = &"hit"
-autoplay = "hit"
-frame = 2
-frame_progress = 0.46449733
+animation = &"idle"
+autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1298869173]
 position = Vector2(0, -8)

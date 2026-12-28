@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dasnbblaax1wj"]
 
 [ext_resource type="Texture2D" uid="uid://dmwv6uxstaios" path="res://assets/sprites/knight.png" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://cp2dqo7p2m32m" path="res://scripts/player.gd" id="1_g2els"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
 atlas = ExtResource("1_3vyb7")
@@ -295,6 +296,7 @@ radius = 6.0
 [node name="Node2D" type="Node2D" unique_id=125069064]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=1620001374]
+script = ExtResource("1_g2els")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1899576742]
 position = Vector2(0, -12)
@@ -305,3 +307,6 @@ autoplay = "idle"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1298869173]
 position = Vector2(0, -8)
 shape = SubResource("CircleShape2D_3vyb7")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=105141955]
+zoom = Vector2(3, 3)

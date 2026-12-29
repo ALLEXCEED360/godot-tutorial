@@ -1,7 +1,5 @@
 extends Area2D
 
-@onready var timer: Timer = $Timer
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -14,8 +12,6 @@ func _process(delta: float) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	print("YOU  HAVE DIED")
-	timer.start(2)
-
-
-func _on_timer_timeout() -> void:
-	get_tree().reload_current_scene()
+	if body.has_method("die"):
+		body.die()
+		

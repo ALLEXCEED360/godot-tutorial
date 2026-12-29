@@ -3,10 +3,13 @@ extends CharacterBody2D
 
 const SPEED = 100.0
 const JUMP_VELOCITY = -300.0
-
+var is_dead = false
 @onready var sprite = $AnimatedSprite2D
 
 func _physics_process(delta: float) -> void:
+	
+	if is_dead:
+		return
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -34,3 +37,15 @@ func _physics_process(delta: float) -> void:
 		sprite.play("idle")
 		
 	move_and_slide()
+
+func die():
+	if is_dead:
+		return
+	is_dead = true
+	sprite.play("death")
+	
+	var timer = get_tree().create_timer(2.0)
+	await  timer.timeout
+	
+	#respawn
+	get_tree().reload_current_scene()

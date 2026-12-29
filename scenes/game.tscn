@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://85ifv7dqkbiw" path="res://scenes/platform.tscn" id="3_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://dqfh8les5qphj" path="res://scenes/coin.tscn" id="4_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://7yuys27fig62" path="res://scenes/killzone.tscn" id="5_iywne"]
+[ext_resource type="PackedScene" uid="uid://c50uifxwwh7lj" path="res://scenes/slime.tscn" id="6_p57ef"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
 texture = ExtResource("1_uwrxv")
@@ -214,7 +215,7 @@ distance = -2.0
 [node name="Game" type="Node2D" unique_id=583519790]
 
 [node name="Coin2" parent="." unique_id=624353528 instance=ExtResource("4_lbhrr")]
-position = Vector2(629, 313)
+position = Vector2(648, 313)
 
 [node name="Coin3" parent="." unique_id=1635987501 instance=ExtResource("4_lbhrr")]
 position = Vector2(314, 322)
@@ -223,14 +224,7 @@ position = Vector2(314, 322)
 position = Vector2(239, 272)
 tile_set = SubResource("TileSet_3vyb7")
 format = 2
-layer_0/tile_data = PackedInt32Array(393217, 0, 0, 393218, 0, 0, 393219, 0, 0, 393220, 0, 0, 393221, 0, 0, 393222, 0, 0, 393223, 0, 0, 393224, 0, 0, 393225, 0, 0, 393226, 0, 0, 393227, 0, 0, 393228, 0, 0, 393229, 0, 0, 393230, 0, 0, 393231, 0, 0, 393232, 0, 0, 393233, 0, 0, 393234, 0, 0, 393235, 0, 0, 393236, 0, 0, 393237, 0, 0, 393238, 0, 0, 393239, 0, 0, 393240, 0, 0, 393241, 0, 0, 393242, 0, 0, 393243, 0, 0, 393244, 0, 0, 393245, 0, 0, 393246, 0, 0, 196631, 0, 0, 196632, 0, 0, 196633, 0, 0, 196634, 0, 0, 196635, 0, 0, 196636, 0, 0, 196637, 0, 0, 196638, 0, 0, 196639, 0, 0, 196640, 0, 0, 393247, 0, 0, 393248, 0, 0, 393250, 0, 0, 393251, 0, 0, 393252, 0, 0, 393253, 0, 0, 393254, 0, 0, 393255, 0, 0, 393256, 0, 0, 393257, 0, 0, 393258, 0, 0, 131078, 0, 0, 131079, 0, 0, 131080, 0, 0, 131081, 0, 0, 131082, 0, 0, 131083, 0, 0, 131084, 0, 0, 131102, 196608, 8, 65566, 196608, 7, 30, 196608, 6, -65505, 262144, 5, 31, 262144, 6, -65507, 131072, 5, -131043, 196608, 4, 393249, 0, 0, -65506, 196608, 5, -131042, 196608, 4, 65546, 262144, 8, 327697, 393216, 7, 196626, 393216, 3, 262162, 393216, 4, 327698, 393216, 5, 327684, 458752, 6, 16, 0, 0, 17, 0, 0, 18, 0, 0, 19, 0, 0, 20, 0, 0, 393216, 0, 0, 393259, 0, 0, 131098, 524288, 3, 327715, 458752, 7, 327716, 524288, 5, 327699, 458752, 5)
-
-[node name="Player" parent="." unique_id=125069064 instance=ExtResource("1_yqjtg")]
-position = Vector2(456, 369)
-
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1021164911]
-zoom = Vector2(3, 3)
-position_smoothing_enabled = true
+layer_0/tile_data = PackedInt32Array(393217, 0, 0, 393218, 0, 0, 393219, 0, 0, 393220, 0, 0, 393221, 0, 0, 393222, 0, 0, 393223, 0, 0, 393224, 0, 0, 393225, 0, 0, 393226, 0, 0, 393227, 0, 0, 393228, 0, 0, 393229, 0, 0, 393230, 0, 0, 393231, 0, 0, 393232, 0, 0, 393233, 0, 0, 393234, 0, 0, 393235, 0, 0, 393236, 0, 0, 393237, 0, 0, 393238, 0, 0, 393239, 0, 0, 393240, 0, 0, 393241, 0, 0, 393242, 0, 0, 393243, 0, 0, 393244, 0, 0, 393245, 0, 0, 393246, 0, 0, 196631, 0, 0, 196632, 0, 0, 196633, 0, 0, 196634, 0, 0, 196635, 0, 0, 196636, 0, 0, 196637, 0, 0, 196638, 0, 0, 196639, 0, 0, 196640, 0, 0, 393247, 0, 0, 393248, 0, 0, 393250, 0, 0, 393251, 0, 0, 393252, 0, 0, 393253, 0, 0, 393254, 0, 0, 393255, 0, 0, 393256, 0, 0, 393257, 0, 0, 393258, 0, 0, 131078, 0, 0, 131079, 0, 0, 131080, 0, 0, 131081, 0, 0, 131082, 0, 0, 131083, 0, 0, 131084, 0, 0, 131102, 196608, 8, 65566, 196608, 7, 30, 196608, 6, -65505, 262144, 5, 31, 262144, 6, -65507, 131072, 5, -131043, 196608, 4, 393249, 0, 0, -65506, 196608, 5, -131042, 196608, 4, 65546, 262144, 8, 327697, 393216, 7, 196626, 393216, 3, 262162, 393216, 4, 327698, 393216, 5, 327684, 458752, 6, 16, 0, 0, 17, 0, 0, 18, 0, 0, 19, 0, 0, 20, 0, 0, 393216, 0, 0, 393259, 0, 0, 131098, 524288, 3, 327715, 458752, 7, 327716, 524288, 5, 327699, 458752, 5, 131104, 0, 0, 131095, 0, 0)
 
 [node name="Platform" parent="." unique_id=2111558578 instance=ExtResource("3_lnu2h")]
 position = Vector2(314, 337)
@@ -250,3 +244,13 @@ position = Vector2(493, 577)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=1383672598]
 shape = SubResource("WorldBoundaryShape2D_csqde")
+
+[node name="Slime" parent="." unique_id=801950227 instance=ExtResource("6_p57ef")]
+position = Vector2(679, 308)
+
+[node name="Player" parent="." unique_id=125069064 instance=ExtResource("1_yqjtg")]
+position = Vector2(456, 369)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1021164911]
+zoom = Vector2(3, 3)
+position_smoothing_enabled = true

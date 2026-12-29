@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://b8tiysd83vexk" path="res://assets/sprites/world_tileset.png" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://dasnbblaax1wj" path="res://scenes/player.tscn" id="1_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://85ifv7dqkbiw" path="res://scenes/platform.tscn" id="3_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://dqfh8les5qphj" path="res://scenes/coin.tscn" id="4_lbhrr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
 texture = ExtResource("1_uwrxv")
@@ -208,6 +209,12 @@ _data = {
 
 [node name="Game" type="Node2D" unique_id=583519790]
 
+[node name="Coin2" parent="." unique_id=624353528 instance=ExtResource("4_lbhrr")]
+position = Vector2(629, 313)
+
+[node name="Coin3" parent="." unique_id=1635987501 instance=ExtResource("4_lbhrr")]
+position = Vector2(314, 322)
+
 [node name="TileMap" type="TileMap" parent="." unique_id=1742769287]
 position = Vector2(239, 272)
 tile_set = SubResource("TileSet_3vyb7")
@@ -230,3 +237,6 @@ position = Vector2(484, 281)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Platform2" unique_id=1636364698]
 libraries/ = SubResource("AnimationLibrary_iywne")
 autoplay = &"move"
+
+[node name="Coin" parent="Platform2" unique_id=689054927 instance=ExtResource("4_lbhrr")]
+position = Vector2(13, 51)

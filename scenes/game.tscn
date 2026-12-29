@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dasnbblaax1wj" path="res://scenes/player.tscn" id="1_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://85ifv7dqkbiw" path="res://scenes/platform.tscn" id="3_lnu2h"]
 [ext_resource type="PackedScene" uid="uid://dqfh8les5qphj" path="res://scenes/coin.tscn" id="4_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://7yuys27fig62" path="res://scenes/killzone.tscn" id="5_iywne"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
 texture = ExtResource("1_uwrxv")
@@ -207,6 +208,9 @@ _data = {
 &"move": SubResource("Animation_lbhrr")
 }
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_csqde"]
+distance = -2.0
+
 [node name="Game" type="Node2D" unique_id=583519790]
 
 [node name="Coin2" parent="." unique_id=624353528 instance=ExtResource("4_lbhrr")]
@@ -239,4 +243,10 @@ libraries/ = SubResource("AnimationLibrary_iywne")
 autoplay = &"move"
 
 [node name="Coin" parent="Platform2" unique_id=689054927 instance=ExtResource("4_lbhrr")]
-position = Vector2(13, 51)
+position = Vector2(0, -12)
+
+[node name="Killzone" parent="." unique_id=1686874146 instance=ExtResource("5_iywne")]
+position = Vector2(493, 577)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=1383672598]
+shape = SubResource("WorldBoundaryShape2D_csqde")

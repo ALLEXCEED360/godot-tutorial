@@ -311,3 +311,4 @@ shape = SubResource("CircleShape2D_3vyb7")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=105141955]
 zoom = Vector2(3, 3)
+limit_bottom = 600

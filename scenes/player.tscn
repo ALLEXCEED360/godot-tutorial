@@ -286,6 +286,7 @@ shape = SubResource("CircleShape2D_3vyb7")
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=105141955]
 zoom = Vector2(3, 3)
 limit_bottom = 600
+position_smoothing_enabled = true
 
 [node name="Jump" type="AudioStreamPlayer2D" parent="Player" unique_id=430330380]
 stream = ExtResource("3_qhqgy")

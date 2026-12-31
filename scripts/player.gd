@@ -16,7 +16,9 @@ func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
 	# Add the gravity.
-	if not is_on_floor():
+	if is_on_floor():
+		jumps_left = MAX_JUMPS
+	else:
 		velocity += get_gravity() * delta
 		sprite.play("roll")
 
@@ -34,7 +36,8 @@ func _physics_process(delta: float) -> void:
 		velocity.x = direction * SPEED
 		
 		#Play running animation
-		sprite.play("running")
+		if is_on_floor():
+			sprite.play("running")
 	
 		#Flip depending on direction
 		sprite.flip_h = direction < 0
@@ -44,7 +47,6 @@ func _physics_process(delta: float) -> void:
 		#Play idle animation
 		if is_on_floor():
 			sprite.play("idle")
-			jumps_left = MAX_JUMPS
 		
 	move_and_slide()
 

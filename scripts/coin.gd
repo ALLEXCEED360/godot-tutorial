@@ -14,6 +14,7 @@ func _process(delta: float) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	hide()
+	set_deferred("monitoring", false)
 	%GameManager.add_score(5)
 	pickup_sound.play()
 	await pickup_sound.finished

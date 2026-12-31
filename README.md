@@ -40,4 +40,8 @@ The assets were repackaged, and many of them modified, by Brackeys. They are rel
 - **Music:** Brackeys, Sofia Thirslund
 - **Font:** [Pixel Operator](https://www.dafont.com/pixel-operator.font) by Jayvee Enaguas (HarvettFox96)
 
+The sky background is not part of that pack:
+
+- **Sky and clouds:** [Summer Story](https://opengameart.org/content/summer-story-pixel-art-assets) by SCHS_SCHS (CC0)
+
 See [LICENSE & CREDITS.txt](assets/LICENSE%20%26%20CREDITS.txt) for the original asset credits.

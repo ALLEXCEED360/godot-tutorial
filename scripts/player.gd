@@ -6,6 +6,8 @@ const JUMP_VELOCITY = -300.0
 var is_dead = false
 var jumps_left = 2
 var MAX_JUMPS = 2
+@onready var jump: AudioStreamPlayer2D = $Jump
+@onready var player_hurt: AudioStreamPlayer2D = $PlayerHurt
 
 @onready var sprite = $AnimatedSprite2D
 
@@ -20,6 +22,7 @@ func _physics_process(delta: float) -> void:
 
 	# Handle jump.
 	if Input.is_action_just_pressed("ui_accept") and jumps_left > 0:
+		jump.play()
 		velocity.y = JUMP_VELOCITY
 		jumps_left -= 1
 
@@ -49,6 +52,9 @@ func die():
 	if is_dead:
 		return
 	is_dead = true
+	player_hurt.play()
+	sprite.play("hit")
+	await sprite.animation_finished
 	sprite.play("death")
 	
 	var timer = get_tree().create_timer(2.0)

@@ -1,4 +1,6 @@
 extends Area2D
+@onready var pickup_sound: AudioStreamPlayer2D = $PickupSound
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -11,5 +13,8 @@ func _process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
+	hide()
 	%GameManager.add_score(5)
+	pickup_sound.play()
+	await pickup_sound.finished
 	queue_free()

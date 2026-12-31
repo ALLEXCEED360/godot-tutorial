@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://dmwv6uxstaios" path="res://assets/sprites/knight.png" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://cp2dqo7p2m32m" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="AudioStream" uid="uid://dhkw6tvrnqklm" path="res://assets/sounds/jump.wav" id="3_qhqgy"]
+[ext_resource type="AudioStream" uid="uid://cjp8g5ju3psw" path="res://assets/sounds/hurt.wav" id="4_dqkch"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g2els"]
 atlas = ExtResource("1_3vyb7")
@@ -19,25 +21,9 @@ region = Rect2(64, 224, 32, 32)
 atlas = ExtResource("1_3vyb7")
 region = Rect2(96, 224, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
-atlas = ExtResource("1_3vyb7")
-region = Rect2(96, 0, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
-atlas = ExtResource("1_3vyb7")
-region = Rect2(0, 192, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_smehm"]
-atlas = ExtResource("1_3vyb7")
-region = Rect2(32, 192, 32, 32)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_ur7pv"]
 atlas = ExtResource("1_3vyb7")
 region = Rect2(64, 192, 32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_y4r1p"]
-atlas = ExtResource("1_3vyb7")
-region = Rect2(96, 192, 32, 32)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d2wvv"]
 atlas = ExtResource("1_3vyb7")
@@ -172,21 +158,9 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_tuyoq")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fjrip")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_smehm")
-}, {
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_ur7pv")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_y4r1p")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"hit",
 "speed": 10.0
 }, {
@@ -302,7 +276,7 @@ script = ExtResource("1_g2els")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=1899576742]
 position = Vector2(0, -12)
 sprite_frames = SubResource("SpriteFrames_u8vuu")
-animation = &"roll"
+animation = &"hit"
 autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1298869173]
@@ -312,3 +286,11 @@ shape = SubResource("CircleShape2D_3vyb7")
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=105141955]
 zoom = Vector2(3, 3)
 limit_bottom = 600
+
+[node name="Jump" type="AudioStreamPlayer2D" parent="Player" unique_id=430330380]
+stream = ExtResource("3_qhqgy")
+bus = &"SFX"
+
+[node name="PlayerHurt" type="AudioStreamPlayer2D" parent="Player" unique_id=1988113874]
+stream = ExtResource("4_dqkch")
+bus = &"SFX"

@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://c50uifxwwh7lj" path="res://scenes/slime.tscn" id="6_p57ef"]
 [ext_resource type="Script" uid="uid://c86c4pab63obr" path="res://scripts/game_manager.gd" id="7_u5sy4"]
 [ext_resource type="FontFile" uid="uid://cibg8bwtrwe0g" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="8_gee14"]
+[ext_resource type="PackedScene" uid="uid://cnmb8mnhq7ole" path="res://scenes/music.tscn" id="9_0tnpc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
 texture = ExtResource("1_uwrxv")
@@ -284,3 +285,5 @@ offset_bottom = 35.0
 grow_horizontal = 0
 theme_override_fonts/font = ExtResource("8_gee14")
 theme_override_font_sizes/font_size = 16
+
+[node name="Music" parent="." unique_id=1929984351 instance=ExtResource("9_0tnpc")]

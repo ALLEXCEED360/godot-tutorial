@@ -4,6 +4,9 @@ extends CharacterBody2D
 const SPEED = 100.0
 const JUMP_VELOCITY = -300.0
 var is_dead = false
+var jumps_left = 2
+var MAX_JUMPS = 2
+
 @onready var sprite = $AnimatedSprite2D
 
 func _physics_process(delta: float) -> void:
@@ -16,8 +19,9 @@ func _physics_process(delta: float) -> void:
 		sprite.play("roll")
 
 	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+	if Input.is_action_just_pressed("ui_accept") and jumps_left > 0:
 		velocity.y = JUMP_VELOCITY
+		jumps_left -= 1
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
@@ -37,6 +41,7 @@ func _physics_process(delta: float) -> void:
 		#Play idle animation
 		if is_on_floor():
 			sprite.play("idle")
+			jumps_left = MAX_JUMPS
 		
 	move_and_slide()
 

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="GODOT TUTORIAL"
-run/main_scene="uid://bf54qhekytgcm"
+run/main_scene="uid://msxr6hq1aqke"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 

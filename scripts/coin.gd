@@ -16,6 +16,7 @@ func _on_body_entered(body: Node2D) -> void:
 	hide()
 	set_deferred("monitoring", false)
 	%GameManager.add_score(5)
+	%GameManager.coin_collected()
 	pickup_sound.play()
 	await pickup_sound.finished
 	queue_free()

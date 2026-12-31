@@ -51,7 +51,8 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func die():
-	if is_dead:
+	# Ignore hits once dead, or once the win screen has paused the game.
+	if is_dead or get_tree().paused:
 		return
 	is_dead = true
 	player_hurt.play()

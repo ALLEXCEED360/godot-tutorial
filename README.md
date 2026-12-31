@@ -17,6 +17,7 @@ This is my first Godot game, built while learning the engine from a YouTube tuto
 
 - Double jump
 - Coins and a score counter
+- A win screen for collecting every coin
 - Static and moving platforms
 - Patrolling slime enemies
 - Main menu, music and sound effects

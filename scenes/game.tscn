@@ -10,7 +10,7 @@
 [ext_resource type="FontFile" uid="uid://cibg8bwtrwe0g" path="res://assets/fonts/PixelOperator8-Bold.ttf" id="8_gee14"]
 [ext_resource type="PackedScene" path="res://scenes/slime_purple.tscn" id="10_purple"]
 [ext_resource type="PackedScene" path="res://scenes/moving_platform.tscn" id="11_mover"]
-[ext_resource type="Texture2D" path="res://assets/backgrounds/summer_story_sky.png" id="12_sky"]
+[ext_resource type="Texture2D" uid="uid://ckkyf78sk42wk" path="res://assets/backgrounds/summer_story_sky.png" id="12_sky"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_yqjtg"]
 texture = ExtResource("1_uwrxv")
@@ -222,10 +222,10 @@ size = Vector2(16, 1200)
 
 [node name="Game" type="Node2D" unique_id=583519790]
 
-[node name="SkyColor" type="CanvasLayer" parent="."]
+[node name="SkyColor" type="CanvasLayer" parent="." unique_id=1910195425]
 layer = -10
 
-[node name="ColorRect" type="ColorRect" parent="SkyColor"]
+[node name="ColorRect" type="ColorRect" parent="SkyColor" unique_id=1725436185]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -234,24 +234,24 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.235, 0.588, 0.902, 1)
 
-[node name="Background" type="Node2D" parent="."]
+[node name="Background" type="Node2D" parent="." unique_id=444094334]
 z_index = -100
 
-[node name="Clouds" type="Parallax2D" parent="Background"]
+[node name="Clouds" type="Parallax2D" parent="Background" unique_id=424671366]
 scroll_scale = Vector2(0.25, 1)
 
-[node name="Sky" type="Sprite2D" parent="Background/Clouds"]
+[node name="Sky" type="Sprite2D" parent="Background/Clouds" unique_id=305245988]
 position = Vector2(220, -30)
 texture = ExtResource("12_sky")
 centered = false
 
-[node name="SkyMirrorLeft" type="Sprite2D" parent="Background/Clouds"]
+[node name="SkyMirrorLeft" type="Sprite2D" parent="Background/Clouds" unique_id=152852955]
 position = Vector2(-804, -30)
 texture = ExtResource("12_sky")
 centered = false
 flip_h = true
 
-[node name="SkyMirrorRight" type="Sprite2D" parent="Background/Clouds"]
+[node name="SkyMirrorRight" type="Sprite2D" parent="Background/Clouds" unique_id=420549156]
 position = Vector2(1244, -30)
 texture = ExtResource("12_sky")
 centered = false
@@ -282,139 +282,139 @@ position = Vector2(493, 450)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=1383672598]
 shape = SubResource("WorldBoundaryShape2D_csqde")
 
-[node name="Platform3" parent="." instance=ExtResource("3_lnu2h")]
+[node name="Platform3" parent="." unique_id=1600476953 instance=ExtResource("3_lnu2h")]
 position = Vector2(375, 340)
 
-[node name="Platform4" parent="." instance=ExtResource("3_lnu2h")]
+[node name="Platform4" parent="." unique_id=994549069 instance=ExtResource("3_lnu2h")]
 position = Vector2(391, 340)
 
-[node name="Platform5" parent="." instance=ExtResource("3_lnu2h")]
+[node name="Platform5" parent="." unique_id=583445192 instance=ExtResource("3_lnu2h")]
 position = Vector2(407, 340)
 
-[node name="MovingPlatform" parent="." instance=ExtResource("11_mover")]
+[node name="MovingPlatform" parent="." unique_id=988327812 instance=ExtResource("11_mover")]
 position = Vector2(1011, 372)
 travel = Vector2(72, 0)
 
-[node name="Lift" parent="." instance=ExtResource("11_mover")]
+[node name="Lift" parent="." unique_id=1604759334 instance=ExtResource("11_mover")]
 position = Vector2(1603, 352)
 travel = Vector2(0, -60)
 
-[node name="Coins" type="Node2D" parent="."]
+[node name="Coins" type="Node2D" parent="." unique_id=1559999514]
 
-[node name="Coin1" parent="Coins" instance=ExtResource("4_lbhrr")]
+[node name="Coin1" parent="Coins" unique_id=1744961000 instance=ExtResource("4_lbhrr")]
 position = Vector2(247, 264)
 
-[node name="Coin2" parent="Coins" instance=ExtResource("4_lbhrr")]
+[node name="Coin2" parent="Coins" unique_id=1732148620 instance=ExtResource("4_lbhrr")]
 position = Vector2(295, 296)
 
-[node name="Coin3" parent="Coins" instance=ExtResource("4_lbhrr")]
+[node name="Coin3" parent="Coins" unique_id=1733556599 instance=ExtResource("4_lbhrr")]
 position = Vector2(311, 296)
 
-[node name="Coin4" parent="Coins" instance=ExtResource("4_lbhrr")]
+[node name="Coin4" parent="Coins" unique_id=871015403 instance=ExtResource("4_lbhrr")]
 position = Vector2(567, 328)
 
-[node name="Coin5" parent="Coins" instance=ExtResource("4_lbhrr")]
+[node name="Coin5" parent="Coins" unique_id=1778915966 instance=ExtResource("4_lbhrr")]
 position = Vector2(823, 312)
 
-[node name="Coin6" parent="Coins" instance=ExtResource("4_lbhrr")]
+[node name="Coin6" parent="Coins" unique_id=344186438 instance=ExtResource("4_lbhrr")]
 position = Vector2(839, 312)
 
-[node name="Coin7" parent="Coins" instance=ExtResource("4_lbhrr")]
+[node name="Coin7" parent="Coins" unique_id=1265496293 instance=ExtResource("4_lbhrr")]
 position = Vector2(887, 280)
 
-[node name="Coin8" parent="Coins" instance=ExtResource("4_lbhrr")]
+[node name="Coin8" parent="Coins" unique_id=1356310942 instance=ExtResource("4_lbhrr")]
 position = Vector2(951, 280)
 
-[node name="Coin9" parent="Coins" instance=ExtResource("4_lbhrr")]
+[node name="Coin9" parent="Coins" unique_id=1942486766 instance=ExtResource("4_lbhrr")]
 position = Vector2(1031, 344)
 
-[node name="Coin10" parent="Coins" instance=ExtResource("4_lbhrr")]
+[node name="Coin10" parent="Coins" unique_id=739611766 instance=ExtResource("4_lbhrr")]
 position = Vector2(1063, 344)
 
-[node name="Coin11" parent="Coins" instance=ExtResource("4_lbhrr")]
+[node name="Coin11" parent="Coins" unique_id=741386119 instance=ExtResource("4_lbhrr")]
 position = Vector2(1271, 296)
 
-[node name="Coin12" parent="Coins" instance=ExtResource("4_lbhrr")]
+[node name="Coin12" parent="Coins" unique_id=1934852677 instance=ExtResource("4_lbhrr")]
 position = Vector2(1287, 296)
 
-[node name="Coin13" parent="Coins" instance=ExtResource("4_lbhrr")]
+[node name="Coin13" parent="Coins" unique_id=234935110 instance=ExtResource("4_lbhrr")]
 position = Vector2(1303, 296)
 
-[node name="Coin14" parent="Coins" instance=ExtResource("4_lbhrr")]
+[node name="Coin14" parent="Coins" unique_id=48695437 instance=ExtResource("4_lbhrr")]
 position = Vector2(1383, 312)
 
-[node name="Coin15" parent="Coins" instance=ExtResource("4_lbhrr")]
+[node name="Coin15" parent="Coins" unique_id=638529611 instance=ExtResource("4_lbhrr")]
 position = Vector2(1399, 312)
 
-[node name="Coin16" parent="Coins" instance=ExtResource("4_lbhrr")]
+[node name="Coin16" parent="Coins" unique_id=1821060008 instance=ExtResource("4_lbhrr")]
 position = Vector2(1495, 344)
 
-[node name="Coin17" parent="Coins" instance=ExtResource("4_lbhrr")]
+[node name="Coin17" parent="Coins" unique_id=687380817 instance=ExtResource("4_lbhrr")]
 position = Vector2(1511, 344)
 
-[node name="Coin18" parent="Coins" instance=ExtResource("4_lbhrr")]
+[node name="Coin18" parent="Coins" unique_id=1720203674 instance=ExtResource("4_lbhrr")]
 position = Vector2(1655, 280)
 
-[node name="Coin19" parent="Coins" instance=ExtResource("4_lbhrr")]
+[node name="Coin19" parent="Coins" unique_id=1604728001 instance=ExtResource("4_lbhrr")]
 position = Vector2(1687, 280)
 
-[node name="Coin20" parent="Coins" instance=ExtResource("4_lbhrr")]
+[node name="Coin20" parent="Coins" unique_id=1226300152 instance=ExtResource("4_lbhrr")]
 position = Vector2(1719, 280)
 
-[node name="Coin21" parent="Coins" instance=ExtResource("4_lbhrr")]
+[node name="Coin21" parent="Coins" unique_id=781924679 instance=ExtResource("4_lbhrr")]
 position = Vector2(1863, 312)
 
-[node name="Coin22" parent="Coins" instance=ExtResource("4_lbhrr")]
+[node name="Coin22" parent="Coins" unique_id=1294588947 instance=ExtResource("4_lbhrr")]
 position = Vector2(1879, 312)
 
-[node name="Coin23" parent="Coins" instance=ExtResource("4_lbhrr")]
+[node name="Coin23" parent="Coins" unique_id=786533356 instance=ExtResource("4_lbhrr")]
 position = Vector2(2023, 296)
 
-[node name="Coin24" parent="Coins" instance=ExtResource("4_lbhrr")]
+[node name="Coin24" parent="Coins" unique_id=207559884 instance=ExtResource("4_lbhrr")]
 position = Vector2(2039, 296)
 
-[node name="Coin25" parent="Coins" instance=ExtResource("4_lbhrr")]
+[node name="Coin25" parent="Coins" unique_id=330653537 instance=ExtResource("4_lbhrr")]
 position = Vector2(2087, 360)
 
-[node name="Coin26" parent="Coins" instance=ExtResource("4_lbhrr")]
+[node name="Coin26" parent="Coins" unique_id=829604070 instance=ExtResource("4_lbhrr")]
 position = Vector2(2103, 360)
 
-[node name="Enemies" type="Node2D" parent="."]
+[node name="Enemies" type="Node2D" parent="." unique_id=524051678]
 
-[node name="GreenSlime1" parent="Enemies" instance=ExtResource("6_p57ef")]
+[node name="GreenSlime1" parent="Enemies" unique_id=654923682 instance=ExtResource("6_p57ef")]
 position = Vector2(503, 356)
 
-[node name="GreenSlime2" parent="Enemies" instance=ExtResource("6_p57ef")]
+[node name="GreenSlime2" parent="Enemies" unique_id=1417252301 instance=ExtResource("6_p57ef")]
 position = Vector2(919, 276)
 
-[node name="GreenSlime3" parent="Enemies" instance=ExtResource("6_p57ef")]
+[node name="GreenSlime3" parent="Enemies" unique_id=400321631 instance=ExtResource("6_p57ef")]
 position = Vector2(1319, 356)
 
-[node name="GreenSlime4" parent="Enemies" instance=ExtResource("6_p57ef")]
+[node name="GreenSlime4" parent="Enemies" unique_id=513821971 instance=ExtResource("6_p57ef")]
 position = Vector2(1687, 356)
 
-[node name="GreenSlime5" parent="Enemies" instance=ExtResource("6_p57ef")]
+[node name="GreenSlime5" parent="Enemies" unique_id=1736754275 instance=ExtResource("6_p57ef")]
 position = Vector2(1991, 356)
 
-[node name="PurpleSlime1" parent="Enemies" instance=ExtResource("10_purple")]
+[node name="PurpleSlime1" parent="Enemies" unique_id=1088838187 instance=ExtResource("10_purple")]
 position = Vector2(871, 356)
 
-[node name="PurpleSlime2" parent="Enemies" instance=ExtResource("10_purple")]
+[node name="PurpleSlime2" parent="Enemies" unique_id=1258700115 instance=ExtResource("10_purple")]
 position = Vector2(1287, 292)
 
-[node name="PurpleSlime3" parent="Enemies" instance=ExtResource("10_purple")]
+[node name="PurpleSlime3" parent="Enemies" unique_id=1256097727 instance=ExtResource("10_purple")]
 position = Vector2(1687, 276)
 
-[node name="PurpleSlime4" parent="Enemies" instance=ExtResource("10_purple")]
+[node name="PurpleSlime4" parent="Enemies" unique_id=136114174 instance=ExtResource("10_purple")]
 position = Vector2(1863, 356)
 
-[node name="LevelBounds" type="StaticBody2D" parent="."]
+[node name="LevelBounds" type="StaticBody2D" parent="." unique_id=84895412]
 
-[node name="Left" type="CollisionShape2D" parent="LevelBounds"]
+[node name="Left" type="CollisionShape2D" parent="LevelBounds" unique_id=713573081]
 position = Vector2(231, 200)
 shape = SubResource("RectangleShape2D_wall")
 
-[node name="Right" type="CollisionShape2D" parent="LevelBounds"]
+[node name="Right" type="CollisionShape2D" parent="LevelBounds" unique_id=977488488]
 position = Vector2(2167, 200)
 shape = SubResource("RectangleShape2D_wall")
 
@@ -446,7 +446,7 @@ offset_top = 12.0
 offset_right = -15.0
 offset_bottom = 35.0
 grow_horizontal = 0
-theme_override_fonts/font = ExtResource("8_gee14")
-theme_override_font_sizes/font_size = 16
 theme_override_colors/font_outline_color = Color(0.1, 0.16, 0.3, 1)
 theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("8_gee14")
+theme_override_font_sizes/font_size = 16

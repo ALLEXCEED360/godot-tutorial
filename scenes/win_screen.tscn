@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/win_screen.gd" id="1_win"]
+[ext_resource type="Theme" path="res://assets/ui/menu_theme.tres" id="2_theme"]
+[ext_resource type="AudioStream" path="res://assets/sounds/power_up.wav" id="3_sound"]
+
+[sub_resource type="StyleBoxFlat" id="panel"]
+content_margin_left = 56.0
+content_margin_top = 44.0
+content_margin_right = 56.0
+content_margin_bottom = 44.0
+bg_color = Color(0.16, 0.36, 0.62, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(1, 0.86, 0.3, 1)
+anti_aliasing = false
+
+[node name="WinScreen" type="CanvasLayer"]
+process_mode = 3
+layer = 10
+script = ExtResource("1_win")
+
+[node name="Dim" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.08, 0.2, 0.6)
+
+[node name="Center" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("panel")
+
+[node name="Box" type="VBoxContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="Center/Panel/Box"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.3, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/font_size = 64
+text = "YOU WIN!"
+horizontal_alignment = 1
+
+[node name="Summary" type="Label" parent="Center/Panel/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "All coins collected!"
+horizontal_alignment = 1
+
+[node name="PlayAgain" type="Button" parent="Center/Panel/Box"]
+layout_mode = 2
+text = "PLAY AGAIN"
+
+[node name="MainMenu" type="Button" parent="Center/Panel/Box"]
+layout_mode = 2
+text = "MAIN MENU"
+
+[node name="WinSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_sound")
+bus = &"SFX"
+
+[connection signal="pressed" from="Center/Panel/Box/PlayAgain" to="." method="_on_play_again_pressed"]
+[connection signal="pressed" from="Center/Panel/Box/MainMenu" to="." method="_on_main_menu_pressed"]

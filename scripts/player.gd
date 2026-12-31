@@ -1,5 +1,8 @@
 extends CharacterBody2D
 
+# Sent once the death animation is over, so the game can show the Try Again window.
+signal died
+
 
 const SPEED = 100.0
 const JUMP_VELOCITY = -300.0
@@ -60,8 +63,7 @@ func die():
 	await sprite.animation_finished
 	sprite.play("death")
 	
-	var timer = get_tree().create_timer(2.0)
+	var timer = get_tree().create_timer(1.0)
 	await  timer.timeout
 	
-	#respawn
-	get_tree().reload_current_scene()
+	died.emit()
